@@ -8,5 +8,6 @@ Tổng hợp tin tức từ RSS của các trang báo điện tử lớn ở Vi�
 - Đọc báo không quảng cáo
 
 ## Phát triển
-- Cài đặt: `yarn install --global vercel && yarn install`
-- Chạy lệnh: `vercel dev --config vercel.dev.json`
+- Cài đặt: `pnpm install`
+- Chạy lệnh: `pnpm exec vite` (vite proxy `/vnexpress.net`, `/thanhnien.vn`, `/tuoitre.vn`)
+- Production: `docker build .` — nginx phục vụ `dist` và proxy 3 trang báo (xem `nginx.conf`)

@@ -1,4 +1,5 @@
 import { Readability } from '@mozilla/readability';
+import DOMPurify from 'dompurify';
 
 export const getPageInReaderView = async (url: string): Promise<string> => {
   try {
@@ -7,7 +8,7 @@ export const getPageInReaderView = async (url: string): Promise<string> => {
     const html = await response.text();
     const doc = new DOMParser().parseFromString(html, 'text/html');
     const parsed = new Readability(doc).parse();
-    return parsed?.content || '';
+    return DOMPurify.sanitize(parsed?.content || '');
   } catch (error) {
     throw error;
   }

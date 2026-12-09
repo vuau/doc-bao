@@ -1,5 +1,4 @@
 import { defineConfig } from "vite";
-import vercel from "vite-plugin-vercel";
 import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
 import { resolve } from "path";
@@ -61,6 +60,13 @@ export default defineConfig({
       },
     }),
     react(),
-    vercel(),
   ],
+  server: {
+    proxy: Object.fromEntries(
+      ["vnexpress.net", "thanhnien.vn", "tuoitre.vn"].map((h) => [
+        `/${h}`,
+        { target: `https://${h}`, changeOrigin: true, rewrite: (p: string) => p.slice(h.length + 1) },
+      ]),
+    ),
+  },
 });
